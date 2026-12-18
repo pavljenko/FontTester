@@ -1,0 +1,81 @@
+Шрифтотестер для FontLab 9 · __VERSION__
+macOS · Apple Silicon     /     Windows · x64
+
+УСТАНОВКА
+
+1. Откройте Scripts в папке данных FontLab 9. Стандартные пути
+   macOS    ~/Library/Application Support/FontLab/FontLab 9/Scripts/
+   Windows  Документы\FontLab\FontLab 9\Scripts
+2. Поместите сюда оба элемента из ZIP рядом — файл FontTester.py
+   и папку FontTesterData. Папка нужна для работы скрипта.
+3. В FontLab выберите «Скрипт → Обновить скрипты», затем «Шрифтотестер».
+
+Откройте готовый файл или нажмите «Из FontLab…» для временного экспорта.
+Выберите профиль. Когда проверка закончится, нажмите ⌘S или Ctrl+S, чтобы сохранить
+PDF и JSON. У набора оценка общая, данные и лицензия — из выбранного файла.
+Экспорт из окна работает в FontLab 9.1.9829 на macOS. На Windows и в других сборках
+используйте файлы с диска. Язык окна выбирается автоматически.
+
+В разделе «Языки → Что добавить» знаки отсортированы по числу новых
+языков, которые даст каждый из них. Выберите строку, чтобы увидеть
+названия языков и скопировать код Unicode.
+В OpenType сравните набор с функцией и без неё. «Подсказки» используют
+имена глифов, если они сохранились в файле. Скрипт не меняет шрифт.
+
+В разделе «Сводка → Лицензия» видны условия из файла. Если в метаданных
+есть подходящий адрес лицензии, включите «Текст по ссылке» и подтвердите
+адрес. В отчёт попадёт текст, если его удастся прочитать. Без ссылки
+или при недоступности страницы отчёт можно сохранить с данными шрифта.
+
+Для распознанных шрифтов STAR включите «Текст STAR» и подтвердите
+адрес, чтобы при сохранении получить текущий текст с pavljenko.ru.
+Для SP в отчёте есть справка и ссылка. Проверяйте условия своего выпуска.
+
+Стрелка ↻ проверяет обновления Fontspector. Если доступна совместимая
+сборка, подтвердите установку и заново откройте окно. Правый клик
+по стрелке позволяет вернуться к предыдущей сборке.
+
+Чтобы обновить или удалить скрипт, закройте его окно. Замените
+оба элемента целиком либо уберите их и обновите меню скриптов.
+Если в меню появилась вложенная папка, перенесите оба элемента
+из неё прямо в Scripts.
+
+INSTALLATION
+
+1. Open Scripts inside the FontLab 9 user data folder. Defaults
+   macOS    ~/Library/Application Support/FontLab/FontLab 9/Scripts/
+   Windows  Documents\FontLab\FontLab 9\Scripts
+2. Put both items from the ZIP in Scripts, side by side.
+   Keep FontTester.py and the entire FontTesterData folder together.
+3. In FontLab choose Script → Refresh Scripts, then __MENU__.
+
+Open a font or use From FontLab for a temporary export. Select a profile
+and press ⌘S or Ctrl+S after the check to save PDF and JSON. For sets, choose the
+font for metadata and licensing. Scores apply to the entire set.
+Temporary export is enabled on FontLab 9.1.9829 for macOS. On Windows and other builds use
+files from disk. The interface follows the editor language.
+
+Languages → What to add ranks characters by how many new languages
+each completes. Select a character to see the languages it completes.
+Select a row to copy missing Unicode codes. In OpenType, compare a sample
+with a feature on and off. Suggestions use glyph names if preserved
+in the file. The script does not edit your font.
+
+Open Overview → License to inspect the embedded terms. If the metadata
+contains a supported license URL, select Linked license and confirm the
+address. The report includes the linked text when it can be read.
+You can still save the report if the link is missing or unavailable.
+
+For recognized STAR fonts, select STAR text and confirm the URL to fetch
+the current license from pavljenko.ru at save time. For SP, the report
+includes a note and a link. Check the terms for your edition.
+
+Use ↻ to check for Fontspector updates. Confirm a compatible build and
+reopen the window to use it. Right-click ↻ to restore the previous build.
+
+To update or remove, close the Font Tester window, replace both items
+in full or remove them, then refresh scripts. If you see a submenu,
+move both items from the enclosing folder directly into Scripts.
+
+MIT · LICENSE
+Сторонние компоненты / Third-party notices · NOTICE.txt

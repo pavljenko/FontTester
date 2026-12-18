@@ -1,0 +1,60 @@
+name: Test Font Tester
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.24.0'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s fontlab/tests
+      - run: node --test fontlab/tests/*.test.mjs
+
+  archive:
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Verify the published ZIP and test the bundled runtime
+        shell: python
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          import hashlib, os, pathlib, subprocess, sys, urllib.request
+          version = pathlib.Path('fontlab/VERSION').read_text().strip()
+          filename = f'FontTester-{version}-FontLab9.zip'
+          base = f"https://github.com/{os.environ['REPOSITORY']}/releases/download/v{version}/"
+          for name in (filename, filename + '.sha256'):
+              urllib.request.urlretrieve(base + name, name)
+          actual = hashlib.sha256(pathlib.Path(filename).read_bytes()).hexdigest()
+          assert actual == pathlib.Path(filename + '.sha256').read_text().split()[0]
+          assert actual == pathlib.Path('release.sha256').read_text().split()[0]
+          script = 'windows_smoke.py' if sys.platform == 'win32' else 'package_macos.py'
+          subprocess.run([sys.executable, 'fontlab/tests/' + script, filename], check=True)

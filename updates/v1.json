@@ -1,0 +1,4 @@
+{
+  "payload": "{\"product\":\"FontTester.FontLab9\",\"method\":\"1.0\",\"sequence\":1,\"version\":\"1.6.0\",\"contract\":\"532b608d4a17889474b82c5ebc01f74df6c751f2f03ede55fc491e5cdfc1b4e6\",\"build\":\"/fontspector/assets/webworker-B4UjTKmn.js\",\"wasm\":\"/fontspector/assets/fontspector_web_bg-BWez6Dx_.wasm\",\"workerHash\":\"f6b7b5152e8ffa94e6036539be4ed2914ccad11be54a097c6314fecb7da71b6c\",\"wasmHash\":\"5d62af03abd81437e7551c1c4e4b8862ce2fdde1c3ab6526e17257994093abf5\",\"sample\":\"19b30e46e8e0e72012da38edfb0c565f809e3cbea48141356a76f02bab56735d\"}",
+  "signature": "9rLCUJU1bgl4sMhF5P1VGD+MqqX8t+YgFjyQLFhfLcXvCgdUGRuYcCN0NvsOJ+ZBvVhin+4vbm0eLqtCoqL1Cg=="
+}

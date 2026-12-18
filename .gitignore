@@ -1,0 +1,7 @@
+dist/
+.DS_Store
+__pycache__/
+*.pem
+*.key
+fontlab/updates/
+fontlab/runtime/
