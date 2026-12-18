@@ -1,6 +1,6 @@
 # Font Tester for FontLab 9
 
-[Download the FontLab 9 ZIP](https://github.com/pavljenko/FontTester/releases/download/v1.0.0/FontTester-1.0.0-FontLab9.zip) · [Try it in your browser](https://pavljenko.ru/blogs/tools/font-tester?lang=en) · [Support the author](https://pavljenko.ru/product/font-tester?lang=en)
+[Download the FontLab 9 ZIP](https://github.com/pavljenko/FontTester/releases/latest/download/FontTester-1.0.0-FontLab9.zip) · [Try it in your browser](https://pavljenko.ru/blogs/tools/font-tester?lang=en) · [Support the author](https://pavljenko.ru/product/font-tester?lang=en)
 
 ![Font Tester for FontLab 9](docs/images/en/01-cover.png)
 

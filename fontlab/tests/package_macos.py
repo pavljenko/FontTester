@@ -48,6 +48,10 @@ def run(path):
             f = target / filename
             assert not f.is_symlink() and f.is_file() and sha256(f.read_bytes()).hexdigest() == digest
         assert manifest["version"] == (main / "VERSION").read_text().strip()
+        window = (main / "window.py.txt").read_text(encoding="utf-8")
+        assert 'SUPPORT = SITE + "/product/font-tester"' in window
+        assert 'SUPPORT + t("", "?lang=en")' in window
+        assert "Автокернер" not in window and "Autokerner" not in window
         if (main / "runtime/node.exe").is_file():
             assert manifest["files"]["fontlab/runtime/node.exe"] == "f691be7921d1e32d13307f3ed4ef16958d2ea36b69586c5a51043cbd220ca825"
             assert manifest["files"]["fontlab/runtime/LICENSE-windows"] == "8cc9bb466b19fc7e7cc99d03e9df1132021fda8b01eea2624c58bb372dbef576"

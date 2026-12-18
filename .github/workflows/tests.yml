@@ -50,7 +50,10 @@ jobs:
           import hashlib, os, pathlib, subprocess, sys, urllib.request
           version = pathlib.Path('fontlab/VERSION').read_text().strip()
           filename = f'FontTester-{version}-FontLab9.zip'
-          base = f"https://github.com/{os.environ['REPOSITORY']}/releases/download/v{version}/"
+          tag = pathlib.Path('release.tag').read_text().strip()
+          if os.environ['GITHUB_EVENT_NAME'] == 'release':
+              assert os.environ['GITHUB_REF_NAME'] == tag
+          base = f"https://github.com/{os.environ['REPOSITORY']}/releases/download/{tag}/"
           for name in (filename, filename + '.sha256'):
               urllib.request.urlretrieve(base + name, name)
           actual = hashlib.sha256(pathlib.Path(filename).read_bytes()).hexdigest()

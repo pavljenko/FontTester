@@ -312,9 +312,10 @@ class TesterWindow:
         self.home.setFixedWidth(26)
         self.contact = button(self.copy_email, True, t("Сообщить об ошибке", "Report a bug"),
                               t("Скопировать адрес автора", "Copy the author’s email address"))
-        self.support = button(lambda: G.QDesktopServices.openUrl(C.QUrl(SUPPORT + t("", "?lang=en"))), True,
+        support_url = SUPPORT + t("", "?lang=en")
+        self.support = button(lambda: G.QDesktopServices.openUrl(C.QUrl(support_url)), True,
                               t("Поддержать автора ♥", "Support the author ♥"))
-        self.support.setToolTip(t("Пока через страницу Автокернера", "Currently via the Autokerner page"))
+        self.support.setToolTip(t("Шрифтотестер в Мастерской", "Font Tester in the Workshop") + "\n" + support_url)
         self.product = label(title + " " + self.version)
         row(root, self.home, self.contact, None, self.product, self.support)
         for item in (self.product, self.engine, self.method, self.status, self.profile_label, self.contact):
