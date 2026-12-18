@@ -1,0 +1,4 @@
+interface:
+  display_name: "Шрифтотестер"
+  short_description: "Fontspector, языки, глифы, лицензии и отчёты"
+  default_prompt: "Используй $font-tester для проверки сборки, языкового покрытия и лицензии. Покажи, какие глифы выгоднее добавить."
